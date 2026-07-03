@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eugen Fill — Freelance Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,600;1,9..144,440;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16223B;
+    --ink-2:#0E1729;
+    --paper:#F1ECDD;
+    --paper-dim:#E4DBC2;
+    --redline:#D6293E;
+    --redline-dim:#B71F32;
+    --ink-text:#1C1B17;
+    --mist:#8791A6;
+    --mist-dim:#5D667C;
+    --marker:#F2C94C;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'Space Mono', monospace;
+    --max: 880px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+
+  ::selection{ background:var(--redline); color:var(--paper); }
+
+  :focus-visible{
+    outline:2px solid var(--marker);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(22,34,59,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(241,236,221,0.1);
+  }
+  .nav-inner{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+  }
+  .nav-name{
+    font-family:var(--display);
+    font-weight:600; font-size:17px;
+    letter-spacing:0.01em;
+  }
+  .nav-links{
+    display:flex; gap:22px; font-family:var(--mono);
+    font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+  }
+  .nav-links a{ text-decoration:none; color:var(--mist); transition:color .2s ease; }
+  .nav-links a:hover{ color:var(--paper); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:88vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:80px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 700px 420px at 82% -10%, rgba(214,41,62,0.16), transparent 60%),
+      radial-gradient(ellipse 600px 500px at -10% 110%, rgba(242,201,76,0.07), transparent 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--mist);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:26px;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:1px; background:var(--redline);
+    display:inline-block;
+  }
+
+  .draft-line{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:440;
+    font-size:clamp(19px, 2.6vw, 26px);
+    color:var(--mist-dim);
+    margin:0 0 18px 0;
+    position:relative;
+    display:inline-block;
+    max-width:640px;
+  }
+  .draft-line .strike{
+    position:absolute;
+    left:0; top:52%;
+    height:2px;
+    width:0%;
+    background:var(--redline);
+    transform:translateY(-50%) rotate(-1.2deg);
+    transition:width 0.9s cubic-bezier(.65,.05,.36,1) 0.35s;
+  }
+  .hero.revealed .draft-line .strike{ width:104%; }
+
+  .final-line{
+    font-family:var(--display);
+    font-weight:480;
+    font-size:clamp(34px, 6vw, 58px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    color:var(--paper);
+    margin:0 0 26px 0;
+    max-width:760px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .7s ease 1.05s, transform .7s ease 1.05s;
+  }
+  .hero.revealed .final-line{ opacity:1; transform:translateY(0); }
+  .final-line em{
+    font-style:italic;
+    color:var(--marker);
+    font-weight:480;
+  }
+
+  .byline{
+    font-family:var(--body); font-size:16px; color:var(--mist);
+    margin:0 0 40px 0;
+    opacity:0;
+    transition:opacity .6s ease 1.3s;
+  }
+  .hero.revealed .byline{ opacity:1; }
+
+  .cta-row{
+    display:flex; gap:16px; flex-wrap:wrap;
+    opacity:0;
+    transition:opacity .6s ease 1.4s;
+  }
+  .hero.revealed .cta-row{ opacity:1; }
+
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.04em;
+    text-decoration:none; padding:13px 22px; border-radius:2px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{ background:var(--redline); color:var(--paper); }
+  .btn-primary:hover{ background:var(--redline-dim); transform:translateY(-1px); }
+  .btn-ghost{ border:1px solid rgba(241,236,221,0.3); color:var(--paper); }
+  .btn-ghost:hover{ border-color:var(--paper); transform:translateY(-1px); }
+
+  /* ---------- STRIP (paper) ---------- */
+  .strip{
+    background:var(--paper);
+    color:var(--ink-text);
+    padding:56px 0;
+  }
+  .strip .eyebrow{ color:var(--mist-dim); }
+  .strip .eyebrow::before{ background:var(--redline); }
+  .lede{
+    font-family:var(--display); font-weight:440; font-style:italic;
+    font-size:clamp(19px,2.4vw,24px); line-height:1.5;
+    max-width:680px; margin:0;
+  }
+
+  /* ---------- SAMPLES ---------- */
+  .samples{ padding:90px 0 40px; }
+  .samples > .wrap > .eyebrow{ margin-bottom:14px; }
+  .samples h2{
+    font-family:var(--display); font-weight:600; font-size:clamp(26px,4vw,38px);
+    margin:0 0 54px 0; color:var(--paper); max-width:560px; line-height:1.15;
+  }
+
+  .card{
+    background:var(--paper);
+    color:var(--ink-text);
+    border-radius:3px;
+    padding:38px 40px;
+    margin-bottom:26px;
+    box-shadow:0 24px 50px -30px rgba(0,0,0,0.55);
+    opacity:0; transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .card.in{ opacity:1; transform:translateY(0); }
+
+  .card-meta{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--mist-dim);
+    border-bottom:1px solid var(--paper-dim);
+    padding-bottom:14px; margin-bottom:18px;
+  }
+  .card-meta .num{ color:var(--redline); font-weight:700; }
+
+  .card-brief{
+    font-family:var(--mono); font-size:13px; line-height:1.6;
+    color:var(--mist-dim); font-style:italic; margin:0 0 20px 0;
+  }
+  .card-brief b{ color:var(--ink-text); font-style:normal; }
+
+  .card h3{
+    font-family:var(--display); font-weight:600; font-style:italic;
+    font-size:clamp(20px,2.8vw,25px); line-height:1.28;
+    margin:0 0 14px 0; color:var(--ink-text);
+    box-shadow: inset 0 -0.34em 0 -0.02em rgba(214,41,62,0.22);
+  }
+  .card p{ font-size:15.5px; line-height:1.7; margin:0 0 12px 0; }
+  .card p:last-child{ margin-bottom:0; }
+  .card ul{ margin:0 0 12px 0; padding-left:20px; }
+  .card li{ font-size:15.5px; line-height:1.65; margin-bottom:5px; }
+
+  .var-label{
+    font-family:var(--mono); font-size:12px; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--redline-dim); font-weight:700;
+    margin:16px 0 6px 0;
+  }
+  .var-label:first-child{ margin-top:0; }
+
+  /* ---------- CRAFT / SKILLS ---------- */
+  .craft{ background:var(--paper); color:var(--ink-text); padding:80px 0; }
+  .craft-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:40px;
+    margin-top:44px;
+  }
+  .craft-col h4{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--redline-dim);
+    margin:0 0 16px 0;
+    padding-bottom:10px; border-bottom:1px solid var(--paper-dim);
+  }
+  .craft-col ul{ list-style:none; margin:0; padding:0; }
+  .craft-col li{
+    font-size:15px; line-height:1.9; color:var(--ink-text);
+  }
+
+  /* ---------- CREDENTIALS ---------- */
+  .credentials{
+    padding:56px 0; text-align:center; border-top:1px solid rgba(241,236,221,0.1);
+    border-bottom:1px solid rgba(241,236,221,0.1);
+  }
+  .credentials .deg{
+    font-family:var(--display); font-style:italic; font-weight:480;
+    font-size:clamp(18px,2.6vw,23px); color:var(--paper); margin:0 0 8px 0;
+  }
+  .credentials .inst{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.05em;
+    color:var(--mist); text-transform:uppercase;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink-2);
+    padding:76px 0 50px;
+  }
+  .sign{
+    font-family:var(--display); font-style:italic; font-weight:440;
+    font-size:clamp(24px,3.4vw,32px); color:var(--paper);
+    margin:0 0 30px 0;
+  }
+  .contact-row{
+    display:flex; gap:28px; flex-wrap:wrap; align-items:center;
+    margin-bottom:44px;
+  }
+  .mail-link{
+    font-family:var(--mono); font-size:15px; text-decoration:none;
+    color:var(--paper); border-bottom:1px solid var(--redline); padding-bottom:2px;
+    transition:color .2s ease;
+  }
+  .mail-link:hover{ color:var(--marker); }
+  .loc{
+    font-family:var(--mono); font-size:13px; color:var(--mist);
+    letter-spacing:0.03em;
+  }
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding-top:28px; border-top:1px solid rgba(241,236,221,0.08);
+    font-family:var(--mono); font-size:11px; letter-spacing:0.04em;
+    color:var(--mist-dim); text-transform:uppercase;
+  }
+
+  @media (max-width: 760px){
+    .craft-grid{ grid-template-columns:1fr; gap:32px; }
+    .card{ padding:28px 24px; }
+    .nav-links{ gap:14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition-duration:0.01ms !important; animation-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-name">Eugen Fill</div>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#craft">Craft</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="eyebrow">Freelance Copywriter</div>
+      <p class="draft-line">I'm a copywriter with no experience yet.<span class="strike"></span></p>
+      <h1 class="final-line">I turn a blank page into copy that gets read, clicked, and <em>remembered.</em></h1>
+      <p class="byline">Based in Kyiv, Ukraine — available for projects on Fiverr &amp; Upwork.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">Read the work ↓</a>
+        <a class="btn btn-ghost" href="#contact">Say hello</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <div class="eyebrow">Who's writing</div>
+      <p class="lede">I hold a Master's degree in Communications &amp; Media Management, and I've spent the past months studying and practicing the frameworks working copywriters actually use — AIDA, PAS, FAB — instead of guessing. What follows is that practice, made public.</p>
+    </div>
+  </section>
+
+  <section class="samples" id="work">
+    <div class="wrap">
+      <div class="eyebrow">The work</div>
+      <h2>Five formats, one voice: clear, persuasive, built to be read to the end.</h2>
+
+      <article class="card" data-card>
+        <div class="card-meta"><span><span class="num">No. 01</span> — Landing Page Copy</span><span>SaaS / Hero Section</span></div>
+        <p class="card-brief"><b>Brief:</b> Hero-section copy for a fictional task-management app aimed at busy freelancers — benefit-driven headline, clear call to action.</p>
+        <h3>"Stop juggling ten apps to run your freelance business."</h3>
+        <p>FlowDesk brings your tasks, deadlines, and client messages into one clean workspace — so you spend less time organizing and more time doing the work that pays.</p>
+        <ul>
+          <li>See every project deadline in one calendar, not five</li>
+          <li>Auto-generate client-ready status updates in one click</li>
+          <li>Get paid faster with built-in invoice reminders</li>
+        </ul>
+        <p><b>Start your free 14-day trial — no credit card required.</b></p>
+      </article>
+
+      <article class="card" data-card>
+        <div class="card-meta"><span><span class="num">No. 02</span> — Product Description</span><span>E-commerce</span></div>
+        <p class="card-brief"><b>Brief:</b> Persuasive e-commerce description for mid-range wireless headphones — comfort, sound quality, battery life.</p>
+        <h3>"Silence the world. Hear everything else."</h3>
+        <p>Long flights, noisy offices, crowded cafés — the Aria Pro 200 cuts through all of it. Adaptive noise cancellation adjusts in real time, so you get pure, immersive sound wherever you're working from.</p>
+        <ul>
+          <li>40-hour battery life — a full week on a single charge</li>
+          <li>Memory-foam ear cushions for all-day comfort</li>
+          <li>Studio-tuned drivers for rich, balanced audio</li>
+        </ul>
+      </article>
+
+      <article class="card" data-card>
+        <div class="card-meta"><span><span class="num">No. 03</span> — Social Ad Copy</span><span>Meta / Instagram</span></div>
+        <p class="card-brief"><b>Brief:</b> Three ad variations for a vitamin-C serum launch, each testing a different angle — under 40 words apiece.</p>
+        <div class="var-label">Benefit-led</div>
+        <p>Brighter skin in 2 weeks, guaranteed. Our new Vitamin C Serum fades dark spots and evens tone — without the sting of harsh acids.</p>
+        <div class="var-label">Curiosity-led</div>
+        <p>The one ingredient dermatologists keep recommending — and most serums get wrong. See why your skin will notice in days, not months.</p>
+        <div class="var-label">Social proof</div>
+        <p>Over 12,000 five-star reviews can't be wrong. "My skin has never looked this even." See what the glow is about.</p>
+      </article>
+
+      <article class="card" data-card>
+        <div class="card-meta"><span><span class="num">No. 04</span> — Email Marketing</span><span>Promotional</span></div>
+        <p class="card-brief"><b>Brief:</b> A 48-hour discount announcement for an online course — urgency without pressure.</p>
+        <h3>"Your seat is 30% off — but only until Friday."</h3>
+        <p>You've had "Learn Copywriting from Scratch" on your list for a while now. Consider this your sign: for the next 48 hours, it's 30% off. Inside, you'll learn the exact frameworks professional copywriters use to write ads, emails, and landing pages that convert — no experience required.</p>
+        <p><b>The discount ends Friday at midnight.</b></p>
+      </article>
+
+      <article class="card" data-card>
+        <div class="card-meta"><span><span class="num">No. 05</span> — Blog Introduction</span><span>SEO Content</span></div>
+        <p class="card-brief"><b>Brief:</b> An engaging, SEO-friendly opening (150–200 words) for a post targeting beginners who want to freelance but feel they lack experience.</p>
+        <p>Every freelancer was once a beginner with an empty portfolio and a long list of doubts. If you're staring at a blank profile page wondering how you'll ever land your first client without "real" experience, you're not alone — and you're not stuck.</p>
+        <p>The truth is, clients don't hire resumes. They hire people who can solve a specific problem, communicate clearly, and deliver on time. That means the skills you've already built — writing reports, managing projects, talking to customers — count for more than you think.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="craft" id="craft">
+    <div class="wrap">
+      <div class="eyebrow">The toolkit</div>
+      <div class="craft-grid">
+        <div class="craft-col">
+          <h4>Voice &amp; Formats</h4>
+          <ul>
+            <li>Website &amp; landing pages</li>
+            <li>Product descriptions</li>
+            <li>Blog &amp; SEO content</li>
+            <li>Social ad copy</li>
+            <li>Email sequences</li>
+          </ul>
+        </div>
+        <div class="craft-col">
+          <h4>Tools</h4>
+          <ul>
+            <li>Google Docs / Word</li>
+            <li>Grammarly, Hemingway Editor</li>
+            <li>Trello, Notion</li>
+            <li>Google Keyword Planner, Ubersuggest</li>
+          </ul>
+        </div>
+        <div class="craft-col">
+          <h4>Languages</h4>
+          <ul>
+            <li>English — Fluent</li>
+            <li>Russian — Native</li>
+            <li>Ukrainian — Native</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="credentials">
+    <div class="wrap">
+      <p class="deg">Master's Degree in Communications &amp; Media Management</p>
+      <p class="inst">HES University — 2019</p>
+    </div>
+  </div>
+
+  <footer id="contact">
+    <div class="wrap">
+      <p class="sign">Yours, Eugen Fill</p>
+      <div class="contact-row">
+        <a class="mail-link" href="mailto:eugen.fill.copy@gmail.com">eugen.fill.copy@gmail.com</a>
+        <span class="loc">Kyiv, Ukraine</span>
+        <span class="loc">Fiverr &amp; Upwork</span>
+      </div>
+      <div class="foot-bottom">
+        <span>Copywriting Portfolio</span>
+        <span>Updated 2026</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Hero reveal
+  window.addEventListener('DOMContentLoaded', () => {
+    const hero = document.getElementById('hero');
+    requestAnimationFrame(() => {
+      setTimeout(() => hero.classList.add('revealed'), 120);
+    });
+  });
+
+  // Scroll reveal for cards
+  const cards = document.querySelectorAll('[data-card]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  cards.forEach(c => io.observe(c));
+
+  // If reduced motion, just show everything immediately
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('hero').classList.add('revealed');
+    cards.forEach(c => c.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
